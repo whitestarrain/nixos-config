@@ -16,6 +16,10 @@ in
   # to install nvidia driver, need to enable unfree packages
   nixpkgs.config.allowUnfree = lib.mkForce true;
 
+  nixpkgs.config.problems.handlers = {
+    "gtk+".broken = "warn";
+  };
+
   nix.settings = rec {
     experimental-features = [ "nix-command" "flakes" ];
 

@@ -20,7 +20,7 @@
     which
     tree
     ripgrep
-    silver-searcher # ag
+    silver-searcher-ng # ag
     gzip
     bzip2
     rar
@@ -62,7 +62,7 @@
     efibootmgr
 
     # misc
-    neofetch
+    hyfetch
     gnupg
     just
     zstd

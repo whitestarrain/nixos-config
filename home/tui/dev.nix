@@ -78,7 +78,7 @@
       nix-tree # A TUI to visualize the dependency graph of a nix derivation
       nix-diff # Explain why two Nix derivations differ
       hydra-check # check hydra(nix's build farm) for the build status of a package
-      nixfmt-rfc-style
+      nixfmt
       nixpkgs-fmt
       nil # nix language server
 
@@ -129,7 +129,6 @@
           };
         })
         [
-          pkgs.jdk8
           pkgs.jdk11_headless
           pkgs.jdk17_headless
           pkgs.jdk21_headless

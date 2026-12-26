@@ -2,7 +2,7 @@
 
 {
   environment.systemPackages = with pkgs; [
-    xorg.xdpyinfo
+    xdpyinfo
   ];
 
   services.xserver.dpi = 123;

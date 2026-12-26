@@ -1,7 +1,7 @@
 { pkgs, lib, flake-inputs, ... }:
 
 {
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
+  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
 
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
@@ -17,6 +17,9 @@
   #   gfxmodeBios = "800x600";
   #   gfxmodeEfi = "800x600";
   # };
+
+  # use lanzaboote replace grub
+  boot.loader.grub.enable = lib.mkForce false;
 
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";

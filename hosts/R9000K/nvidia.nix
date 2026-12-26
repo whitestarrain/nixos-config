@@ -66,22 +66,22 @@ in
   };
 
   services.xserver.displayManager.setupCommands = lib.mkAfter ''
-    IN_eDP=$(${pkgs.xorg.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep "eDP" | ${pkgs.gnugrep}/bin/grep " connected" | ${pkgs.gnused}/bin/sed -e "s/\([A-Z0-9]\+\) connected.*/\1/")
-    ALL_DP=$(${pkgs.xorg.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep -v "eDP" | ${pkgs.gnugrep}/bin/grep "DP" | ${pkgs.gnugrep}/bin/grep " connected" | ${pkgs.gnused}/bin/sed -e "s/\([A-Z1-9]\+\) connected.*/\1/")
-    DP_NUM=$(${pkgs.xorg.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep -v "eDP" | ${pkgs.gnugrep}/bin/grep "DP" | ${pkgs.gnugrep}/bin/grep " connected" | wc -l)
+    IN_eDP=$(${pkgs.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep "eDP" | ${pkgs.gnugrep}/bin/grep " connected" | ${pkgs.gnused}/bin/sed -e "s/\([A-Z0-9]\+\) connected.*/\1/")
+    ALL_DP=$(${pkgs.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep -v "eDP" | ${pkgs.gnugrep}/bin/grep "DP" | ${pkgs.gnugrep}/bin/grep " connected" | ${pkgs.gnused}/bin/sed -e "s/\([A-Z1-9]\+\) connected.*/\1/")
+    DP_NUM=$(${pkgs.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep -v "eDP" | ${pkgs.gnugrep}/bin/grep "DP" | ${pkgs.gnugrep}/bin/grep " connected" | wc -l)
     if [[ -z "$IN_eDP" ]]; then
       if [[ $DP_NUM -lt 2 ]]; then
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $ALL_DP --rate 165.02 --mode 2560x1600
+        ${pkgs.xrandr}/bin/xrandr --output $ALL_DP --rate 165.02 --mode 2560x1600
       else
         # temporary hard coding
-        ${pkgs.xorg.xrandr}/bin/xrandr --output DP-4 --off --output DP-2 --rate 165 --scale 1.3x1.3 --mode 2560x1440
+        ${pkgs.xrandr}/bin/xrandr --output DP-4 --off --output DP-2 --rate 165 --scale 1.3x1.3 --mode 2560x1440
       fi
     else
       # igpu and dgpu (Optimus mode)
-      if (${pkgs.xorg.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep "$ALL_DP disconnected"); then
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $IN_eDP --rate 165.02 --mode 2560x1600
+      if (${pkgs.xrandr}/bin/xrandr | ${pkgs.gnugrep}/bin/grep "$ALL_DP disconnected"); then
+        ${pkgs.xrandr}/bin/xrandr --output $IN_eDP --rate 165.02 --mode 2560x1600
       else
-        ${pkgs.xorg.xrandr}/bin/xrandr --output $IN_eDP --off --output $ALL_DP --rate 144 --mode 2560x1440
+        ${pkgs.xrandr}/bin/xrandr --output $IN_eDP --off --output $ALL_DP --rate 144 --mode 2560x1440
       fi
     fi
   '';

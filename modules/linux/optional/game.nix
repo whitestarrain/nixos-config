@@ -27,7 +27,7 @@ in
     #   Sometimes, `rm -rf ~/Games/umu` can solve all problems
     pkgs.umu-launcher # run proton without steam
 
-    pkgs.lutris
+    # pkgs.lutris
 
     # some game need to set lang env:
     #   env LC_ALL=ja_JP.UTF-8 LANG=ja_JP.UTF-8 wine xxx.exe

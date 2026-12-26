@@ -1,16 +1,3 @@
-diff --git a/src/nnn.c b/src/nnn.c
-index 6fbba10..4ed152c 100644
---- a/src/nnn.c
-+++ b/src/nnn.c
-@@ -5274,7 +5274,7 @@ static void show_help(const char *path)
- 	      "8B (,)  Book(mark)%11b ^/  Select bookmark\n"
- 		"a1-4  Context%11(Sh)Tab  Cycle/new context\n"
- 	    "62Esc ^Q  Quit%19^y  Next young\n"
--		 "b^G  QuitCD%18Q  Pick/err, quit\n"
-+		 "b Q  QuitCD%18^G Pick/err, quit\n"
- 		  "cq  Quit context\n"
- 	"0\n"
- 	"1FILTER & PROMPT\n"
 diff --git a/src/nnn.h b/src/nnn.h
 index 22f01fb..07c67eb 100644
 --- a/src/nnn.h

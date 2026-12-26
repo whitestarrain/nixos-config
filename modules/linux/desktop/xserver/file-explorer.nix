@@ -3,8 +3,8 @@
 let
   # When firefox opens a folder, thunar.service will be automatically started,
   # but thunar can't correctly use mime types to open files.
-  package = (pkgs.xfce.thunar.override {
-    thunarPlugins = with pkgs.xfce; [
+  package = (pkgs.thunar.override {
+    thunarPlugins = with pkgs; [
       thunar-archive-plugin
       thunar-volman
       thunar-media-tags-plugin

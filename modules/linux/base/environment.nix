@@ -12,7 +12,7 @@
     enable = true;
     man = {
       enable = true;
-      generateCaches = false; # really slow
+      cache.enable = false; # really slow
     };
     dev = {
       enable = true;
@@ -27,14 +27,14 @@
 
   services.fstrim.enable = !config.boot.isContainer;
   services.irqbalance.enable = !config.boot.isContainer;
-  services.journald.extraConfig = ''
-    ForwardToConsole=no
-    ForwardToKMsg=no
-    ForwardToWall=no
-    Storage=persistent
-    SystemMaxFileSize=10M
-    SystemMaxUse=100M
-  '';
+  services.journald.settings.Journal = {
+    ForwardToConsole = false;
+    ForwardToKMsg = false;
+    ForwardToWall = false;
+    Storage = "persistent";
+    SystemMaxFileSize = "10M";
+    SystemMaxUse = "100M";
+  };
 
   programs = {
     command-not-found.enable = false;
@@ -56,6 +56,6 @@
   system.fsPackages = [ pkgs.bindfs ];
 
   environment.sessionVariables = {
-     QT_AUTO_SCREEN_SCALE_FACTOR=1;
+    QT_AUTO_SCREEN_SCALE_FACTOR = 1;
   };
 }

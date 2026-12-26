@@ -9,7 +9,7 @@
   ]);
   programs.nnn = rec {
     enable = true;
-    package = (pkgs-unstable.nnn.override {
+    package = (pkgs.nnn.override {
       withNerdIcons = true;
     }).overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ (helper.lib.scanFilePaths ./patches);

@@ -78,5 +78,7 @@ in
         # "security.ssl.enable_ocsp_must_staple" = false;
       };
     };
+
+    configPath = ".mozilla/firefox";
   };
 }

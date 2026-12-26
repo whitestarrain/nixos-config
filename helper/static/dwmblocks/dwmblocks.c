@@ -36,7 +36,7 @@ void sighandler(int signum, siginfo_t *si, void *ucontext);
 int getstatus(char *str, char *last);
 void statusloop();
 void termhandler();
-void chldhandler();
+void chldhandler(int signum);
 void pstdout();
 #ifndef NO_X
 void setroot();
@@ -224,7 +224,7 @@ void termhandler()
 	statusContinue = 0;
 }
 
-void chldhandler()
+void chldhandler(int signum)
 {
 	while (0 < waitpid(-1, NULL, WNOHANG));
 }

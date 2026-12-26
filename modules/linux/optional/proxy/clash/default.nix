@@ -10,10 +10,15 @@ let
   clashtui_config_dir = "/etc/clashtui";
   mihomo_config_path = "${clashtui_config_dir}/mihomo_config";
   singbox_config_path = "${clashtui_config_dir}/singbox_config";
-  clashtui = pkgs.writeShellApplication {
-    name = "clashtui";
-    text = ''
-      ${helper.derivations.clashtui}/bin/clashtui --config-dir=${clashtui_config_dir} "$@"
+  clashtui = pkgs.stdenv.mkDerivation {
+    pname = "clashtui";
+    version = "0.3.2";
+    nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+    unpackPhase = "true"; # 不需要解压源码，直接进行安装
+    installPhase = ''
+      mkdir -p $out/bin
+      makeBinaryWrapper ${helper.derivations.clashtui}/bin/clashtui $out/bin/clashtui \
+        --add-flags "--config-dir=${clashtui_config_dir}"
     '';
   };
   clashtui_mihomo_update_command = lib.getExe (

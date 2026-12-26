@@ -27,12 +27,15 @@
     };
 
     theme = {
-      name = "Fluent-Dark";
-      package = pkgs.fluent-gtk-theme;
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
     };
+
+    gtk4.theme = config.gtk.theme;
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     x11.enable = true;
     package = pkgs.capitaine-cursors-themed;
