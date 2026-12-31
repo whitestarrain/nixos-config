@@ -49,7 +49,7 @@
       lua-language-server
 
       # nodejs
-      nodejs_22
+      nodejs_26
       # nodePackages.npm
 
       # python
